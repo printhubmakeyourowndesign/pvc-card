@@ -30,18 +30,13 @@
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body {
-      margin: 0;
-      background: var(--bg-charcoal);
-      color: var(--text-main);
-      padding-bottom: 96px;
+      margin: 0; background: var(--bg-charcoal); color: var(--text-main);
+      padding-bottom: 100px;
     }
 
     header {
-      background: #17181b;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      padding: 14px 16px;
-      text-align: center;
-      position: sticky; top: 0; z-index: 20;
+      background: #17181b; border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 16px; text-align: center; position: sticky; top: 0; z-index: 20;
     }
     header h1 { margin: 0; font-size: 19px; font-weight: 800; }
     header h1 span { color: var(--teal); }
@@ -66,64 +61,56 @@
     .step-pill.done { background: rgba(37,211,102,0.14); border-color: rgba(37,211,102,0.4); color: #4ade80; }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--bg-card); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 16px; margin-bottom: 14px;
+    }
+    .card-header-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .card-header-row h2 { margin: 0; font-size: 16px; color: var(--teal); }
+    .remove-card-btn {
+      background: rgba(225,29,72,0.18); color: #fda4af; border: 1px solid rgba(225,29,72,0.4);
+      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    /* Mode Selector */
-    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    /* Mode Selector per card */
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .mode-btn {
       background: #27282d; border: 2px solid var(--card-border); color: var(--text-main);
-      border-radius: 12px; padding: 14px; cursor: pointer; text-align: center;
+      border-radius: 10px; padding: 10px; cursor: pointer; text-align: center;
       transition: all 0.15s ease;
     }
-    .mode-btn.active {
-      border-color: var(--teal);
-      background: rgba(45,212,191,0.12);
-    }
-    .mode-btn .m-title { font-size: 15px; font-weight: 800; display: block; }
-    .mode-btn .m-price { font-size: 20px; font-weight: 900; color: var(--price-yellow); display: block; margin-top: 2px; }
-    .mode-btn .m-sub { font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px; }
+    .mode-btn.active { border-color: var(--teal); background: rgba(45,212,191,0.12); }
+    .mode-btn .m-title { font-size: 14px; font-weight: 800; display: block; }
+    .mode-btn .m-price { font-size: 17px; font-weight: 900; color: var(--price-yellow); display: block; }
 
-    /* Card Upload Grid */
-    .sides-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    /* Sides Grid */
+    .sides-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 720px) { .sides-grid { grid-template-columns: 1fr; } }
 
     .side-box {
       background: #27282d; border: 1px solid var(--card-border);
-      border-radius: 12px; padding: 14px; text-align: center;
+      border-radius: 10px; padding: 12px; text-align: center;
     }
-    .side-box h3 { margin: 0 0 10px; font-size: 14px; color: var(--teal); }
+    .side-box h3 { margin: 0 0 8px; font-size: 13px; color: #e5e7eb; }
 
     .pvc-preview-frame {
-      width: 100%;
-      aspect-ratio: 85.6 / 54;
-      background: #141518;
-      border: 2px dashed #4b5563;
-      border-radius: 12px;
-      overflow: hidden;
+      width: 100%; aspect-ratio: 85.6 / 54; background: #141518;
+      border: 2px dashed #4b5563; border-radius: 10px; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; position: relative;
-      color: var(--text-muted); font-size: 13px;
+      cursor: pointer; color: var(--text-muted); font-size: 12px;
     }
-    .pvc-preview-frame img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .pvc-preview-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .side-actions {
-      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px;
-    }
+    .side-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
 
     .sliders-box {
-      margin-top: 10px; text-align: left;
-      background: #1a1b1f; padding: 10px; border-radius: 8px;
-      font-size: 11px; color: #cbd5e1;
+      margin-top: 8px; text-align: left; background: #1a1b1f;
+      padding: 8px 10px; border-radius: 8px; font-size: 11px; color: #cbd5e1;
     }
     .slider-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
-    .slider-row span { width: 70px; }
+    .slider-row span { width: 68px; }
     .slider-row input[type="range"] { flex: 1; accent-color: var(--teal); }
 
     .btn {
@@ -134,6 +121,11 @@
     }
     .btn-teal { background: var(--teal); color: #0b1114; }
     .btn-secondary { background: #374151; color: #fff; }
+    .btn-outline {
+      background: transparent; color: var(--teal); border: 2px dashed var(--teal);
+      width: 100%; padding: 13px; font-size: 14px; border-radius: 12px; margin-bottom: 14px;
+    }
+    .btn-outline:hover { background: rgba(45,212,191,0.08); }
     .btn-whatsapp {
       background: var(--whatsapp); color: #fff; width: 100%; padding: 12px 16px;
       font-size: 15px; border-radius: 10px; margin-top: 12px;
@@ -152,7 +144,7 @@
     .summary-box {
       margin-top: 14px; font-size: 13px; color: #e5e7eb;
       background: #141518; padding: 12px; border-radius: 8px;
-      border: 1px solid var(--card-border); line-height: 1.7;
+      border: 1px solid var(--card-border); line-height: 1.75;
     }
 
     .contact-bar { text-align: center; font-size: 12px; color: var(--text-muted); padding: 10px; }
@@ -199,85 +191,25 @@
     <span>One Side: <strong>₹99</strong></span>
     <span style="color:#4b5563;">|</span>
     <span>Two Sides: <strong>₹129</strong></span>
+    <span style="color:#4b5563;">|</span>
+    <span>Delivery: <strong>₹50</strong></span>
   </div>
-  <p>Standard CR80 Size (85.6 × 54 mm) • Crop, Rotate & Enhance Brightness</p>
+  <p>Order 1 or multiple cards • CR80 Size (85.6 × 54 mm) • Crop, Rotate & Enhance</p>
 </header>
 
 <div class="container">
   <div class="step-bar">
-    <div id="pillStep1" class="step-pill active">1. Select Side & Upload Card</div>
+    <div id="pillStep1" class="step-pill active">1. Add Cards & Upload</div>
     <div id="pillStep2" class="step-pill">2. Delivery Details</div>
   </div>
 
   <!-- STEP 1 -->
   <div id="step1Section">
-    <div class="card">
-      <h3 style="margin:0 0 10px;font-size:14px;">Choose Print Option</h3>
-      <div class="mode-grid">
-        <button type="button" class="mode-btn active" id="modeOneBtn" onclick="setMode('one')">
-          <span class="m-title">One Side</span>
-          <span class="m-price">₹99</span>
-          <span class="m-sub">Front print only</span>
-        </button>
-        <button type="button" class="mode-btn" id="modeTwoBtn" onclick="setMode('two')">
-          <span class="m-title">Two Sides</span>
-          <span class="m-price">₹129</span>
-          <span class="m-sub">Front + Back print</span>
-        </button>
-      </div>
-    </div>
+    <div id="cardsContainer"></div>
 
-    <div class="sides-grid" id="sidesGrid">
-      <!-- FRONT SIDE -->
-      <div class="side-box">
-        <h3>Front Side</h3>
-        <div class="pvc-preview-frame" id="frontPreview" onclick="triggerUpload('front')">
-          <span>Tap to upload<br/>Front side image</span>
-        </div>
-        <div class="side-actions">
-          <label class="btn btn-teal file-btn">
-            Upload Front
-            <input type="file" accept="image/*" onchange="handleFileSelect(event, 'front')" />
-          </label>
-          <button type="button" class="btn btn-secondary" id="frontCropBtn" onclick="openCrop('front')" disabled>Crop / Rotate</button>
-        </div>
-        <div class="sliders-box hidden" id="frontSliders">
-          <div class="slider-row">
-            <span>Brightness</span>
-            <input type="range" min="60" max="150" value="100" id="frontBright" oninput="updateFilter('front')" />
-          </div>
-          <div class="slider-row">
-            <span>Contrast</span>
-            <input type="range" min="60" max="150" value="100" id="frontContrast" oninput="updateFilter('front')" />
-          </div>
-        </div>
-      </div>
-
-      <!-- BACK SIDE -->
-      <div class="side-box hidden" id="backSideBox">
-        <h3>Back Side</h3>
-        <div class="pvc-preview-frame" id="backPreview" onclick="triggerUpload('back')">
-          <span>Tap to upload<br/>Back side image</span>
-        </div>
-        <div class="side-actions">
-          <label class="btn btn-teal file-btn">
-            Upload Back
-            <input type="file" accept="image/*" onchange="handleFileSelect(event, 'back')" />
-          </label>
-          <button type="button" class="btn btn-secondary" id="backCropBtn" onclick="openCrop('back')" disabled>Crop / Rotate</button>
-        </div>
-        <div class="sliders-box hidden" id="backSliders">
-          <div class="slider-row">
-            <span>Brightness</span>
-            <input type="range" min="60" max="150" value="100" id="backBright" oninput="updateFilter('back')" />
-          </div>
-          <div class="slider-row">
-            <span>Contrast</span>
-            <input type="range" min="60" max="150" value="100" id="backContrast" oninput="updateFilter('back')" />
-          </div>
-        </div>
-      </div>
-    </div>
+    <button type="button" class="btn btn-outline" onclick="addCard()">
+      + Add Another PVC Card
+    </button>
   </div>
 
   <!-- STEP 2 -->
@@ -315,8 +247,8 @@
 <!-- Sticky Footer Step 1 -->
 <div class="sticky-footer" id="footerStep1">
   <div>
-    <div class="status-text" id="footerTitle">One Side PVC Card — ₹99</div>
-    <div class="status-sub" id="footerSub">Upload Front side to continue</div>
+    <div class="status-text" id="footerTitle">1 Card — ₹99 + ₹50 Delivery = ₹149</div>
+    <div class="status-sub" id="footerSub">Upload Front side for Card 1</div>
   </div>
   <button type="button" class="btn" onclick="goToStep2()">Next: Enter Details →</button>
 </div>
@@ -376,64 +308,157 @@
 <script>
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHUlYR9LVuwAarQcIdDcChp6xWD4umWbhSFGktOiqVfBIY6ZUmTt5buBOylcwWwrJByg/exec';
   const PRINTHUB_WHATSAPP_NUMBER = '919014700637';
+  const ONE_SIDE_PRICE = 99;
+  const TWO_SIDE_PRICE = 129;
+  const DELIVERY_CHARGE = 50; // Change to 100 anytime if needed
   const CARD_W = 1011, CARD_H = 638; // CR80 85.6 x 54 mm @ 300 DPI
   const CARD_RATIO = 85.6 / 54;
 
-  let printMode = 'one'; // 'one' (₹99) or 'two' (₹129)
-  const cardData = {
-    front: { orig: null, cropped: null, bright: 100, contrast: 100 },
-    back: { orig: null, cropped: null, bright: 100, contrast: 100 }
-  };
-
-  let activeSide = null;
+  let nextId = 1;
+  const cards = [];
+  let activeCrop = null; // { cardId, side }
   let cropper = null;
 
-  function getPrice() {
-    return printMode === 'one' ? 99 : 129;
+  function makeCard() {
+    return {
+      id: nextId++,
+      mode: 'one',
+      front: { orig: null, cropped: null, bright: 100, contrast: 100 },
+      back: { orig: null, cropped: null, bright: 100, contrast: 100 }
+    };
   }
 
-  function setMode(mode) {
-    printMode = mode;
-    document.getElementById('modeOneBtn').classList.toggle('active', mode === 'one');
-    document.getElementById('modeTwoBtn').classList.toggle('active', mode === 'two');
-    document.getElementById('backSideBox').classList.toggle('hidden', mode === 'one');
+  function addCard() {
+    cards.push(makeCard());
+    renderCards();
+    const el = document.getElementById(`cardBox_${cards[cards.length - 1].id}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function removeCard(id) {
+    if (cards.length <= 1) return;
+    const idx = cards.findIndex(c => c.id === id);
+    if (idx === -1) return;
+    const hasImg = cards[idx].front.cropped || cards[idx].back.cropped;
+    if (hasImg && !confirm(`Remove Card #${idx + 1}?`)) return;
+    cards.splice(idx, 1);
+    renderCards();
+  }
+
+  function setCardMode(id, mode) {
+    const c = cards.find(x => x.id === id);
+    if (!c) return;
+    c.mode = mode;
+    renderCards();
+  }
+
+  function getTotals() {
+    const subtotal = cards.reduce((sum, c) => sum + (c.mode === 'one' ? ONE_SIDE_PRICE : TWO_SIDE_PRICE), 0);
+    return { subtotal, delivery: DELIVERY_CHARGE, total: subtotal + DELIVERY_CHARGE };
+  }
+
+  function isCardReady(c) {
+    return c.mode === 'one' ? !!c.front.cropped : (!!c.front.cropped && !!c.back.cropped);
+  }
+
+  function renderCards() {
+    const container = document.getElementById('cardsContainer');
+    container.innerHTML = cards.map((c, idx) => `
+      <div class="card" id="cardBox_${c.id}">
+        <div class="card-header-row">
+          <h2>Card #${idx + 1} (${c.mode === 'one' ? 'One Side • ₹' + ONE_SIDE_PRICE : 'Two Sides • ₹' + TWO_SIDE_PRICE})</h2>
+          ${cards.length > 1 ? `<button type="button" class="remove-card-btn" onclick="removeCard(${c.id})">Remove Card</button>` : `<span style="font-size:11px;color:#9ca3af;">Primary Card</span>`}
+        </div>
+
+        <div class="mode-grid">
+          <button type="button" class="mode-btn ${c.mode === 'one' ? 'active' : ''}" onclick="setCardMode(${c.id}, 'one')">
+            <span class="m-title">One Side</span>
+            <span class="m-price">₹${ONE_SIDE_PRICE}</span>
+          </button>
+          <button type="button" class="mode-btn ${c.mode === 'two' ? 'active' : ''}" onclick="setCardMode(${c.id}, 'two')">
+            <span class="m-title">Two Sides</span>
+            <span class="m-price">₹${TWO_SIDE_PRICE}</span>
+          </button>
+        </div>
+
+        <div class="sides-grid">
+          ${renderSideHTML(c, 'front', 'Front Side')}
+          ${c.mode === 'two' ? renderSideHTML(c, 'back', 'Back Side') : ''}
+        </div>
+      </div>
+    `).join('');
+
     updateFooter();
   }
 
-  function updateFooter() {
-    const price = getPrice();
-    const label = printMode === 'one' ? 'One Side' : 'Two Sides (Front + Back)';
-    document.getElementById('footerTitle').textContent = `${label} PVC Card — ₹${price}`;
-    const ready = printMode === 'one'
-      ? !!cardData.front.cropped
-      : (!!cardData.front.cropped && !!cardData.back.cropped);
-    document.getElementById('footerSub').textContent = ready
-      ? 'Ready to continue ✓'
-      : (printMode === 'one' ? 'Upload Front side to continue' : 'Upload both Front & Back sides');
+  function renderSideHTML(c, side, label) {
+    const d = c[side];
+    return `
+      <div class="side-box">
+        <h3>${label}</h3>
+        <div class="pvc-preview-frame" onclick="triggerUpload(${c.id}, '${side}')">
+          ${d.cropped
+            ? `<img src="${d.cropped}" id="img_${c.id}_${side}" style="filter:brightness(${d.bright}%) contrast(${d.contrast}%)" alt="${label}" />`
+            : `<span>Tap to upload<br/>${label} image</span>`}
+        </div>
+        <div class="side-actions">
+          <label class="btn btn-teal file-btn">
+            Upload ${side === 'front' ? 'Front' : 'Back'}
+            <input type="file" accept="image/*" onchange="handleFileSelect(event, ${c.id}, '${side}')" />
+          </label>
+          <button type="button" class="btn btn-secondary" onclick="openCrop(${c.id}, '${side}')" ${d.orig ? '' : 'disabled'}>Crop / Rotate</button>
+        </div>
+        ${d.cropped ? `
+          <div class="sliders-box">
+            <div class="slider-row">
+              <span>Brightness</span>
+              <input type="range" min="60" max="150" value="${d.bright}" oninput="updateFilter(${c.id}, '${side}', 'bright', this.value)" />
+            </div>
+            <div class="slider-row">
+              <span>Contrast</span>
+              <input type="range" min="60" max="150" value="${d.contrast}" oninput="updateFilter(${c.id}, '${side}', 'contrast', this.value)" />
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
   }
 
-  function triggerUpload(side) {
-    if (cardData[side].orig) {
-      openCrop(side);
+  function updateFooter() {
+    const { subtotal, delivery, total } = getTotals();
+    const allReady = cards.every(isCardReady);
+    document.getElementById('footerTitle').textContent =
+      `${cards.length} Card${cards.length > 1 ? 's' : ''} — ₹${subtotal} + ₹${delivery} Delivery = ₹${total}`;
+    document.getElementById('footerSub').textContent = allReady
+      ? 'All cards ready to continue ✓'
+      : 'Upload required image(s) for all cards';
+    document.getElementById('submitBtn').textContent = `Confirm & Submit (₹${total})`;
+  }
+
+  function triggerUpload(cardId, side) {
+    const c = cards.find(x => x.id === cardId);
+    if (!c) return;
+    if (c[side].orig) {
+      openCrop(cardId, side);
     } else {
       const inp = document.createElement('input');
-      inp.type = 'file';
-      inp.accept = 'image/*';
-      inp.onchange = (e) => handleFileSelect(e, side);
+      inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = (e) => handleFileSelect(e, cardId, side);
       inp.click();
     }
   }
 
-  function handleFileSelect(e, side) {
+  function handleFileSelect(e, cardId, side) {
     const file = e.target.files[0];
     if (!file) return;
+    const c = cards.find(x => x.id === cardId);
+    if (!c) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
-      cardData[side].orig = ev.target.result;
+      c[side].orig = ev.target.result;
       autoCenterCrop(ev.target.result, (croppedUrl) => {
-        cardData[side].cropped = croppedUrl;
-        renderSide(side);
-        updateFooter();
+        c[side].cropped = croppedUrl;
+        renderCards();
       });
     };
     reader.readAsDataURL(file);
@@ -447,37 +472,28 @@
       let sx = 0, sy = 0, sw = iw, sh = ih;
       if (r > CARD_RATIO) { sw = ih * CARD_RATIO; sx = (iw - sw) / 2; }
       else { sh = iw / CARD_RATIO; sy = (ih - sh) / 2; }
-      const c = document.createElement('canvas');
-      c.width = CARD_W; c.height = CARD_H;
-      c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, CARD_W, CARD_H);
-      cb(c.toDataURL('image/jpeg', 0.94));
+      const cv = document.createElement('canvas');
+      cv.width = CARD_W; cv.height = CARD_H;
+      cv.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, CARD_W, CARD_H);
+      cb(cv.toDataURL('image/jpeg', 0.94));
     };
     img.src = src;
   }
 
-  function renderSide(side) {
-    const box = document.getElementById(`${side}Preview`);
-    const d = cardData[side];
-    if (!d.cropped) return;
-    box.innerHTML = `<img src="${d.cropped}" id="${side}Img" style="filter:brightness(${d.bright}%) contrast(${d.contrast}%)" alt="${side} preview" />`;
-    document.getElementById(`${side}CropBtn`).disabled = false;
-    document.getElementById(`${side}Sliders`).classList.remove('hidden');
+  function updateFilter(cardId, side, key, val) {
+    const c = cards.find(x => x.id === cardId);
+    if (!c) return;
+    c[side][key] = val;
+    const img = document.getElementById(`img_${cardId}_${side}`);
+    if (img) img.style.filter = `brightness(${c[side].bright}%) contrast(${c[side].contrast}%)`;
   }
 
-  function updateFilter(side) {
-    const b = document.getElementById(`${side}Bright`).value;
-    const c = document.getElementById(`${side}Contrast`).value;
-    cardData[side].bright = b;
-    cardData[side].contrast = c;
-    const img = document.getElementById(`${side}Img`);
-    if (img) img.style.filter = `brightness(${b}%) contrast(${c}%)`;
-  }
-
-  function openCrop(side) {
-    if (!cardData[side].orig) return;
-    activeSide = side;
+  function openCrop(cardId, side) {
+    const c = cards.find(x => x.id === cardId);
+    if (!c || !c[side].orig) return;
+    activeCrop = { cardId, side };
     const imgEl = document.getElementById('cropImage');
-    imgEl.src = cardData[side].orig;
+    imgEl.src = c[side].orig;
     document.getElementById('cropModal').classList.add('active');
     if (cropper) cropper.destroy();
     cropper = new Cropper(imgEl, { aspectRatio: CARD_RATIO, viewMode: 1, autoCropArea: 1 });
@@ -489,43 +505,55 @@
   }
 
   function saveCrop() {
-    if (!cropper || !activeSide) return;
-    const c = cropper.getCroppedCanvas({ width: CARD_W, height: CARD_H });
-    cardData[activeSide].cropped = c.toDataURL('image/jpeg', 0.94);
+    if (!cropper || !activeCrop) return;
+    const c = cards.find(x => x.id === activeCrop.cardId);
+    if (c) {
+      const cv = cropper.getCroppedCanvas({ width: CARD_W, height: CARD_H });
+      c[activeCrop.side].cropped = cv.toDataURL('image/jpeg', 0.94);
+    }
     closeCrop();
-    renderSide(activeSide);
-    updateFooter();
+    renderCards();
   }
 
-  function bakeFilteredCard(side) {
+  function bakeFiltered(d) {
     return new Promise((resolve) => {
-      const d = cardData[side];
       const img = new Image();
       img.onload = () => {
-        const c = document.createElement('canvas');
-        c.width = CARD_W; c.height = CARD_H;
-        const ctx = c.getContext('2d');
+        const cv = document.createElement('canvas');
+        cv.width = CARD_W; cv.height = CARD_H;
+        const ctx = cv.getContext('2d');
         ctx.filter = `brightness(${d.bright}%) contrast(${d.contrast}%)`;
         ctx.drawImage(img, 0, 0, CARD_W, CARD_H);
-        resolve(c.toDataURL('image/jpeg', 0.95));
+        resolve(cv.toDataURL('image/jpeg', 0.95));
       };
       img.src = d.cropped;
     });
   }
 
   function goToStep2() {
-    if (!cardData.front.cropped) {
-      alert('Please upload the Front side image first.');
-      return;
+    for (let i = 0; i < cards.length; i++) {
+      if (!cards[i].front.cropped) {
+        alert(`Please upload the Front side for Card #${i + 1}.`);
+        return;
+      }
+      if (cards[i].mode === 'two' && !cards[i].back.cropped) {
+        alert(`Please upload the Back side for Card #${i + 1} (or switch it to One Side).`);
+        return;
+      }
     }
-    if (printMode === 'two' && !cardData.back.cropped) {
-      alert('Please upload the Back side image for Two Sides printing.');
-      return;
-    }
-    const price = getPrice();
-    const label = printMode === 'one' ? 'One Side PVC Card' : 'Two Sides PVC Card (Front + Back)';
-    document.getElementById('step2Summary').innerHTML =
-      `<strong>Order Summary:</strong> ${label}<br/><strong>Price:</strong> <strong style="color:#fde047;font-size:15px;">₹${price}</strong>`;
+    const { subtotal, delivery, total } = getTotals();
+    const breakdown = cards.map((c, i) =>
+      `Card #${i + 1}: ${c.mode === 'one' ? 'One Side (₹' + ONE_SIDE_PRICE + ')' : 'Two Sides (₹' + TWO_SIDE_PRICE + ')'}`
+    ).join('<br/>');
+
+    document.getElementById('step2Summary').innerHTML = `
+      <strong>Order Summary (${cards.length} Card${cards.length > 1 ? 's' : ''}):</strong><br/>
+      ${breakdown}<br/>
+      <strong>Subtotal:</strong> ₹${subtotal}<br/>
+      <strong>Delivery Charge:</strong> ₹${delivery}<br/>
+      <strong>Total Payable:</strong> <strong style="color:#4ade80;font-size:15px;">₹${total}</strong>
+    `;
+
     document.getElementById('step1Section').classList.add('hidden');
     document.getElementById('footerStep1').classList.add('hidden');
     document.getElementById('step2Section').classList.remove('hidden');
@@ -565,23 +593,23 @@
       return;
     }
 
-    const price = getPrice();
-    const label = printMode === 'one' ? 'One Side' : 'Two Sides';
+    const { subtotal, delivery, total } = getTotals();
     const btn = document.getElementById('submitBtn');
     const backBtn = document.getElementById('backBtn');
     btn.disabled = true; backBtn.disabled = true;
 
     try {
-      showProgress('Preparing PVC Card...', 'Applying brightness & crop...', 40);
+      showProgress('Preparing PVC Cards...', `Processing ${cards.length} card(s)...`, 35);
       const sheets = [];
-      sheets.push(await bakeFilteredCard('front'));
-      if (printMode === 'two') {
-        sheets.push(await bakeFilteredCard('back'));
+      for (const c of cards) {
+        sheets.push(await bakeFiltered(c.front));
+        if (c.mode === 'two') sheets.push(await bakeFiltered(c.back));
       }
 
       const orderId = 'PVC' + Date.now().toString().slice(-6);
-      const fullAddress = `PVC Card (${label} • ₹${price}) | ${address} - Pincode: ${pincode}`;
-      showProgress('Uploading Order...', 'Sending your PVC Card to Print Hub...', 85);
+      const descList = cards.map((c, i) => `C${i + 1}:${c.mode === 'one' ? '1S' : '2S'}`).join(', ');
+      const fullAddress = `PVC Cards (${cards.length} | ${descList} | ₹${subtotal} + ₹${delivery} Del = ₹${total}) | ${address} - Pincode: ${pincode}`;
+      showProgress('Uploading Order...', `Sending ${sheets.length} card image(s) to Print Hub...`, 85);
 
       await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
@@ -596,15 +624,18 @@
         const msgLines = [
           `Hi Print Hub! I just submitted my PVC Card order.`,
           `Order ID: ${orderId}`,
-          `Option: ${label} PVC Card`,
-          `Price: ₹${price}`,
+          `Cards: ${cards.length} (${descList})`,
+          `Subtotal: ₹${subtotal}`,
+          `Delivery: ₹${delivery}`,
+          `Total: ₹${total}`,
           `Name: ${name}`,
           `Mobile: ${phone}`,
           `Address: ${address}`,
           `Pincode: ${pincode}`
         ];
         document.getElementById('modalOrderId').textContent = orderId;
-        document.getElementById('modalOrderSummary').textContent = `${label} PVC Card • ₹${price}`;
+        document.getElementById('modalOrderSummary').textContent =
+          `${cards.length} Card(s) • ₹${subtotal} + ₹${delivery} Delivery = ₹${total}`;
         document.getElementById('whatsappBtn').href =
           `https://wa.me/${PRINTHUB_WHATSAPP_NUMBER}?text=${encodeURIComponent(msgLines.join('\n'))}`;
         document.getElementById('successModal').classList.add('active');
@@ -614,9 +645,13 @@
       document.getElementById('progressModal').classList.remove('active');
       alert('Upload failed. Please check your internet connection and try again.');
       btn.disabled = false; backBtn.disabled = false;
-      btn.textContent = 'Confirm & Submit';
+      btn.textContent = `Confirm & Submit (₹${total})`;
     }
   }
+
+  // Start with 1 card
+  cards.push(makeCard());
+  renderCards();
 </script>
 </body>
 </html>
