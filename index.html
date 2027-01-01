@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Print Hub — PVC Card Print Studio</title>
+  <!-- Google Tag / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MGDB6NVD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+  <style>
+    :root {
+      --bg-charcoal: #222326;
+      --bg-card: #1d1e21;
+      --card-border: #3a3b40;
+      --teal: #2dd4bf;
+      --teal-dark: #14b8a6;
+      --crimson-a: #e11d48;
+      --crimson-b: #9f1239;
+      --whatsapp: #25d366;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --price-yellow: #fde047;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg-charcoal);
+      color: var(--text-main);
+      padding-bottom: 96px;
+    }
+
+    header {
+      background: #17181b;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 16px;
+      text-align: center;
+      position: sticky; top: 0; z-index: 20;
+    }
+    header h1 { margin: 0; font-size: 19px; font-weight: 800; }
+    header h1 span { color: var(--teal); }
+    header p { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    .price-banner {
+      display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin-top: 8px; background: #26272b; border: 1px solid var(--card-border);
+      padding: 5px 14px; border-radius: 999px; font-size: 12px;
+    }
+    .price-banner strong { color: var(--price-yellow); font-size: 14px; }
+
+    .container { max-width: 980px; margin: 16px auto; padding: 0 12px; }
+
+    .step-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+    .step-pill {
+      flex: 1; text-align: center; padding: 9px 10px; border-radius: 8px;
+      font-size: 12px; font-weight: 700;
+      background: var(--bg-card); border: 1px solid var(--card-border); color: var(--text-muted);
+    }
+    .step-pill.active { background: rgba(45,212,191,0.16); border-color: var(--teal); color: #fff; }
+    .step-pill.done { background: rgba(37,211,102,0.14); border-color: rgba(37,211,102,0.4); color: #4ade80; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    /* Mode Selector */
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mode-btn {
+      background: #27282d; border: 2px solid var(--card-border); color: var(--text-main);
+      border-radius: 12px; padding: 14px; cursor: pointer; text-align: center;
+      transition: all 0.15s ease;
+    }
+    .mode-btn.active {
+      border-color: var(--teal);
+      background: rgba(45,212,191,0.12);
+    }
+    .mode-btn .m-title { font-size: 15px; font-weight: 800; display: block; }
+    .mode-btn .m-price { font-size: 20px; font-weight: 900; color: var(--price-yellow); display: block; margin-top: 2px; }
+    .mode-btn .m-sub { font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px; }
+
+    /* Card Upload Grid */
+    .sides-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .sides-grid { grid-template-columns: 1fr; } }
+
+    .side-box {
+      background: #27282d; border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .side-box h3 { margin: 0 0 10px; font-size: 14px; color: var(--teal); }
+
+    .pvc-preview-frame {
+      width: 100%;
+      aspect-ratio: 85.6 / 54;
+      background: #141518;
+      border: 2px dashed #4b5563;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative;
+      color: var(--text-muted); font-size: 13px;
+    }
+    .pvc-preview-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+
+    .side-actions {
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px;
+    }
+
+    .sliders-box {
+      margin-top: 10px; text-align: left;
+      background: #1a1b1f; padding: 10px; border-radius: 8px;
+      font-size: 11px; color: #cbd5e1;
+    }
+    .slider-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+    .slider-row span { width: 70px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--teal); }
+
+    .btn {
+      background: linear-gradient(90deg, var(--crimson-a), var(--crimson-b));
+      color: #fff; border: none; padding: 9px 15px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-teal { background: var(--teal); color: #0b1114; }
+    .btn-secondary { background: #374151; color: #fff; }
+    .btn-whatsapp {
+      background: var(--whatsapp); color: #fff; width: 100%; padding: 12px 16px;
+      font-size: 15px; border-radius: 10px; margin-top: 12px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .file-btn { position: relative; overflow: hidden; }
+    .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    label.field-label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 4px; }
+    input[type="text"], input[type="tel"], textarea {
+      width: 100%; padding: 10px; background: #141518; color: #fff;
+      border: 1px solid #3a3b40; border-radius: 8px; font-size: 14px;
+    }
+    .summary-box {
+      margin-top: 14px; font-size: 13px; color: #e5e7eb;
+      background: #141518; padding: 12px; border-radius: 8px;
+      border: 1px solid var(--card-border); line-height: 1.7;
+    }
+
+    .contact-bar { text-align: center; font-size: 12px; color: var(--text-muted); padding: 10px; }
+    .contact-bar a { color: var(--teal); font-weight: 600; text-decoration: none; }
+
+    .sticky-footer {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #17181b; border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; z-index: 20;
+    }
+    .status-text { font-size: 13px; font-weight: 700; color: #fff; }
+    .status-sub { font-size: 11px; color: var(--text-muted); }
+
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+      z-index: 50; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: var(--bg-card); border: 1px solid var(--card-border);
+      color: var(--text-main); border-radius: 12px; padding: 18px;
+      width: 100%; max-width: 500px; text-align: center;
+    }
+    .crop-container { width: 100%; max-height: 60vh; overflow: hidden; margin-bottom: 10px; background: #000; }
+    .crop-container img { max-width: 100%; display: block; }
+    .progress-track {
+      width: 100%; height: 10px; background: #2c2d33; border-radius: 999px;
+      overflow: hidden; margin: 12px 0 8px;
+    }
+    .progress-fill { height: 100%; width: 0%; background: var(--teal); transition: width 0.2s ease; }
+    .order-badge {
+      background: rgba(37,211,102,0.12); border: 1px solid rgba(37,211,102,0.4);
+      color: #86efac; padding: 12px; border-radius: 10px; margin: 10px 0;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Print <span>Hub</span> — PVC Card Print</h1>
+  <div class="price-banner">
+    <span>One Side: <strong>₹99</strong></span>
+    <span style="color:#4b5563;">|</span>
+    <span>Two Sides: <strong>₹129</strong></span>
+  </div>
+  <p>Standard CR80 Size (85.6 × 54 mm) • Crop, Rotate & Enhance Brightness</p>
+</header>
+
+<div class="container">
+  <div class="step-bar">
+    <div id="pillStep1" class="step-pill active">1. Select Side & Upload Card</div>
+    <div id="pillStep2" class="step-pill">2. Delivery Details</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div id="step1Section">
+    <div class="card">
+      <h3 style="margin:0 0 10px;font-size:14px;">Choose Print Option</h3>
+      <div class="mode-grid">
+        <button type="button" class="mode-btn active" id="modeOneBtn" onclick="setMode('one')">
+          <span class="m-title">One Side</span>
+          <span class="m-price">₹99</span>
+          <span class="m-sub">Front print only</span>
+        </button>
+        <button type="button" class="mode-btn" id="modeTwoBtn" onclick="setMode('two')">
+          <span class="m-title">Two Sides</span>
+          <span class="m-price">₹129</span>
+          <span class="m-sub">Front + Back print</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sides-grid" id="sidesGrid">
+      <!-- FRONT SIDE -->
+      <div class="side-box">
+        <h3>Front Side</h3>
+        <div class="pvc-preview-frame" id="frontPreview" onclick="triggerUpload('front')">
+          <span>Tap to upload<br/>Front side image</span>
+        </div>
+        <div class="side-actions">
+          <label class="btn btn-teal file-btn">
+            Upload Front
+            <input type="file" accept="image/*" onchange="handleFileSelect(event, 'front')" />
+          </label>
+          <button type="button" class="btn btn-secondary" id="frontCropBtn" onclick="openCrop('front')" disabled>Crop / Rotate</button>
+        </div>
+        <div class="sliders-box hidden" id="frontSliders">
+          <div class="slider-row">
+            <span>Brightness</span>
+            <input type="range" min="60" max="150" value="100" id="frontBright" oninput="updateFilter('front')" />
+          </div>
+          <div class="slider-row">
+            <span>Contrast</span>
+            <input type="range" min="60" max="150" value="100" id="frontContrast" oninput="updateFilter('front')" />
+          </div>
+        </div>
+      </div>
+
+      <!-- BACK SIDE -->
+      <div class="side-box hidden" id="backSideBox">
+        <h3>Back Side</h3>
+        <div class="pvc-preview-frame" id="backPreview" onclick="triggerUpload('back')">
+          <span>Tap to upload<br/>Back side image</span>
+        </div>
+        <div class="side-actions">
+          <label class="btn btn-teal file-btn">
+            Upload Back
+            <input type="file" accept="image/*" onchange="handleFileSelect(event, 'back')" />
+          </label>
+          <button type="button" class="btn btn-secondary" id="backCropBtn" onclick="openCrop('back')" disabled>Crop / Rotate</button>
+        </div>
+        <div class="sliders-box hidden" id="backSliders">
+          <div class="slider-row">
+            <span>Brightness</span>
+            <input type="range" min="60" max="150" value="100" id="backBright" oninput="updateFilter('back')" />
+          </div>
+          <div class="slider-row">
+            <span>Contrast</span>
+            <input type="range" min="60" max="150" value="100" id="backContrast" oninput="updateFilter('back')" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step2Section" class="hidden">
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:16px;">Enter Delivery Details</h3>
+      <div class="form-grid">
+        <div>
+          <label class="field-label" for="custName">Full Name *</label>
+          <input type="text" id="custName" placeholder="Enter your name" required />
+        </div>
+        <div>
+          <label class="field-label" for="custPhone">Mobile / WhatsApp Number *</label>
+          <input type="tel" id="custPhone" placeholder="10-digit mobile number" maxlength="10" required />
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label class="field-label" for="custAddress">Full Address *</label>
+        <textarea id="custAddress" rows="3" placeholder="House/Door No, Street, Area, Landmark, City" required></textarea>
+      </div>
+      <div style="margin-top:10px;max-width:220px;">
+        <label class="field-label" for="custPincode">Pincode *</label>
+        <input type="tel" id="custPincode" placeholder="6-digit pincode" maxlength="6" required />
+      </div>
+      <div id="step2Summary" class="summary-box"></div>
+    </div>
+  </div>
+
+  <div class="contact-bar">
+    Need help? WhatsApp: <a href="https://wa.me/919014700637" target="_blank" rel="noopener">9014700637</a> •
+    Email: <a href="mailto:printhubdmm@gmail.com">printhubdmm@gmail.com</a>
+  </div>
+</div>
+
+<!-- Sticky Footer Step 1 -->
+<div class="sticky-footer" id="footerStep1">
+  <div>
+    <div class="status-text" id="footerTitle">One Side PVC Card — ₹99</div>
+    <div class="status-sub" id="footerSub">Upload Front side to continue</div>
+  </div>
+  <button type="button" class="btn" onclick="goToStep2()">Next: Enter Details →</button>
+</div>
+
+<!-- Sticky Footer Step 2 -->
+<div class="sticky-footer hidden" id="footerStep2">
+  <button type="button" class="btn btn-secondary" id="backBtn" onclick="goToStep1()">← Back</button>
+  <button type="button" class="btn" id="submitBtn" onclick="submitOrder()">Confirm & Submit</button>
+</div>
+
+<!-- Crop Modal -->
+<div class="modal" id="cropModal">
+  <div class="modal-content">
+    <h3 style="margin:0 0 8px;font-size:15px;">Crop & Rotate to PVC Card Size (85.6 × 54 mm)</h3>
+    <div class="crop-container">
+      <img id="cropImage" src="" alt="Crop preview" />
+    </div>
+    <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;">
+      <button type="button" class="btn btn-secondary" onclick="if(cropper) cropper.rotate(-90)">Rotate 90°</button>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-secondary" onclick="closeCrop()">Cancel</button>
+        <button type="button" class="btn btn-teal" onclick="saveCrop()">Save Crop</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Progress Modal -->
+<div class="modal" id="progressModal">
+  <div class="modal-content">
+    <h3 id="progressTitle" style="margin:0 0 6px;font-size:16px;">Uploading...</h3>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="progressText" style="font-size:13px;color:#cbd5e1;">Please wait...</div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <h2 style="margin:0 0 6px;font-size:20px;color:#4ade80;">Order Uploaded!</h2>
+    <p style="margin:0 0 10px;font-size:13px;color:#cbd5e1;">Your PVC Card order has been sent to Print Hub.</p>
+    <div class="order-badge">
+      <div style="font-size:12px;">Your Order ID</div>
+      <div id="modalOrderId" style="font-size:24px;font-weight:800;letter-spacing:1px;color:#fff;">PVC000000</div>
+      <div id="modalOrderSummary" style="font-size:12px;margin-top:4px;"></div>
+    </div>
+    <p style="margin:8px 0 4px;font-size:13px;color:#f1f5f9;">
+      Tap below to send your Order ID to Print Hub on WhatsApp to confirm printing:
+    </p>
+    <a id="whatsappBtn" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener">
+      Send Order ID on WhatsApp
+    </a>
+    <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;" onclick="document.getElementById('successModal').classList.remove('active')">Close</button>
+  </div>
+</div>
+
+<script>
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHUlYR9LVuwAarQcIdDcChp6xWD4umWbhSFGktOiqVfBIY6ZUmTt5buBOylcwWwrJByg/exec';
+  const PRINTHUB_WHATSAPP_NUMBER = '919014700637';
+  const CARD_W = 1011, CARD_H = 638; // CR80 85.6 x 54 mm @ 300 DPI
+  const CARD_RATIO = 85.6 / 54;
+
+  let printMode = 'one'; // 'one' (₹99) or 'two' (₹129)
+  const cardData = {
+    front: { orig: null, cropped: null, bright: 100, contrast: 100 },
+    back: { orig: null, cropped: null, bright: 100, contrast: 100 }
+  };
+
+  let activeSide = null;
+  let cropper = null;
+
+  function getPrice() {
+    return printMode === 'one' ? 99 : 129;
+  }
+
+  function setMode(mode) {
+    printMode = mode;
+    document.getElementById('modeOneBtn').classList.toggle('active', mode === 'one');
+    document.getElementById('modeTwoBtn').classList.toggle('active', mode === 'two');
+    document.getElementById('backSideBox').classList.toggle('hidden', mode === 'one');
+    updateFooter();
+  }
+
+  function updateFooter() {
+    const price = getPrice();
+    const label = printMode === 'one' ? 'One Side' : 'Two Sides (Front + Back)';
+    document.getElementById('footerTitle').textContent = `${label} PVC Card — ₹${price}`;
+    const ready = printMode === 'one'
+      ? !!cardData.front.cropped
+      : (!!cardData.front.cropped && !!cardData.back.cropped);
+    document.getElementById('footerSub').textContent = ready
+      ? 'Ready to continue ✓'
+      : (printMode === 'one' ? 'Upload Front side to continue' : 'Upload both Front & Back sides');
+  }
+
+  function triggerUpload(side) {
+    if (cardData[side].orig) {
+      openCrop(side);
+    } else {
+      const inp = document.createElement('input');
+      inp.type = 'file';
+      inp.accept = 'image/*';
+      inp.onchange = (e) => handleFileSelect(e, side);
+      inp.click();
+    }
+  }
+
+  function handleFileSelect(e, side) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      cardData[side].orig = ev.target.result;
+      autoCenterCrop(ev.target.result, (croppedUrl) => {
+        cardData[side].cropped = croppedUrl;
+        renderSide(side);
+        updateFooter();
+      });
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+
+  function autoCenterCrop(src, cb) {
+    const img = new Image();
+    img.onload = () => {
+      const iw = img.width, ih = img.height, r = iw / ih;
+      let sx = 0, sy = 0, sw = iw, sh = ih;
+      if (r > CARD_RATIO) { sw = ih * CARD_RATIO; sx = (iw - sw) / 2; }
+      else { sh = iw / CARD_RATIO; sy = (ih - sh) / 2; }
+      const c = document.createElement('canvas');
+      c.width = CARD_W; c.height = CARD_H;
+      c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, CARD_W, CARD_H);
+      cb(c.toDataURL('image/jpeg', 0.94));
+    };
+    img.src = src;
+  }
+
+  function renderSide(side) {
+    const box = document.getElementById(`${side}Preview`);
+    const d = cardData[side];
+    if (!d.cropped) return;
+    box.innerHTML = `<img src="${d.cropped}" id="${side}Img" style="filter:brightness(${d.bright}%) contrast(${d.contrast}%)" alt="${side} preview" />`;
+    document.getElementById(`${side}CropBtn`).disabled = false;
+    document.getElementById(`${side}Sliders`).classList.remove('hidden');
+  }
+
+  function updateFilter(side) {
+    const b = document.getElementById(`${side}Bright`).value;
+    const c = document.getElementById(`${side}Contrast`).value;
+    cardData[side].bright = b;
+    cardData[side].contrast = c;
+    const img = document.getElementById(`${side}Img`);
+    if (img) img.style.filter = `brightness(${b}%) contrast(${c}%)`;
+  }
+
+  function openCrop(side) {
+    if (!cardData[side].orig) return;
+    activeSide = side;
+    const imgEl = document.getElementById('cropImage');
+    imgEl.src = cardData[side].orig;
+    document.getElementById('cropModal').classList.add('active');
+    if (cropper) cropper.destroy();
+    cropper = new Cropper(imgEl, { aspectRatio: CARD_RATIO, viewMode: 1, autoCropArea: 1 });
+  }
+
+  function closeCrop() {
+    document.getElementById('cropModal').classList.remove('active');
+    if (cropper) { cropper.destroy(); cropper = null; }
+  }
+
+  function saveCrop() {
+    if (!cropper || !activeSide) return;
+    const c = cropper.getCroppedCanvas({ width: CARD_W, height: CARD_H });
+    cardData[activeSide].cropped = c.toDataURL('image/jpeg', 0.94);
+    closeCrop();
+    renderSide(activeSide);
+    updateFooter();
+  }
+
+  function bakeFilteredCard(side) {
+    return new Promise((resolve) => {
+      const d = cardData[side];
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = CARD_W; c.height = CARD_H;
+        const ctx = c.getContext('2d');
+        ctx.filter = `brightness(${d.bright}%) contrast(${d.contrast}%)`;
+        ctx.drawImage(img, 0, 0, CARD_W, CARD_H);
+        resolve(c.toDataURL('image/jpeg', 0.95));
+      };
+      img.src = d.cropped;
+    });
+  }
+
+  function goToStep2() {
+    if (!cardData.front.cropped) {
+      alert('Please upload the Front side image first.');
+      return;
+    }
+    if (printMode === 'two' && !cardData.back.cropped) {
+      alert('Please upload the Back side image for Two Sides printing.');
+      return;
+    }
+    const price = getPrice();
+    const label = printMode === 'one' ? 'One Side PVC Card' : 'Two Sides PVC Card (Front + Back)';
+    document.getElementById('step2Summary').innerHTML =
+      `<strong>Order Summary:</strong> ${label}<br/><strong>Price:</strong> <strong style="color:#fde047;font-size:15px;">₹${price}</strong>`;
+    document.getElementById('step1Section').classList.add('hidden');
+    document.getElementById('footerStep1').classList.add('hidden');
+    document.getElementById('step2Section').classList.remove('hidden');
+    document.getElementById('footerStep2').classList.remove('hidden');
+    document.getElementById('pillStep1').classList.remove('active');
+    document.getElementById('pillStep1').classList.add('done');
+    document.getElementById('pillStep2').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goToStep1() {
+    document.getElementById('step2Section').classList.add('hidden');
+    document.getElementById('footerStep2').classList.add('hidden');
+    document.getElementById('step1Section').classList.remove('hidden');
+    document.getElementById('footerStep1').classList.remove('hidden');
+    document.getElementById('pillStep2').classList.remove('active');
+    document.getElementById('pillStep1').classList.remove('done');
+    document.getElementById('pillStep1').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showProgress(title, text, pct) {
+    document.getElementById('progressTitle').textContent = title;
+    document.getElementById('progressText').textContent = text;
+    document.getElementById('progressFill').style.width = `${pct}%`;
+    document.getElementById('progressModal').classList.add('active');
+  }
+
+  async function submitOrder() {
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    const pincode = document.getElementById('custPincode').value.trim();
+
+    if (!name || !phone || !address || !pincode) {
+      alert('Please fill in Name, Mobile Number, Address, and Pincode.');
+      return;
+    }
+
+    const price = getPrice();
+    const label = printMode === 'one' ? 'One Side' : 'Two Sides';
+    const btn = document.getElementById('submitBtn');
+    const backBtn = document.getElementById('backBtn');
+    btn.disabled = true; backBtn.disabled = true;
+
+    try {
+      showProgress('Preparing PVC Card...', 'Applying brightness & crop...', 40);
+      const sheets = [];
+      sheets.push(await bakeFilteredCard('front'));
+      if (printMode === 'two') {
+        sheets.push(await bakeFilteredCard('back'));
+      }
+
+      const orderId = 'PVC' + Date.now().toString().slice(-6);
+      const fullAddress = `PVC Card (${label} • ₹${price}) | ${address} - Pincode: ${pincode}`;
+      showProgress('Uploading Order...', 'Sending your PVC Card to Print Hub...', 85);
+
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ orderId, name, phone, address: fullAddress, sheets })
+      });
+
+      showProgress('Complete!', 'Order submitted successfully.', 100);
+      setTimeout(() => {
+        document.getElementById('progressModal').classList.remove('active');
+        const msgLines = [
+          `Hi Print Hub! I just submitted my PVC Card order.`,
+          `Order ID: ${orderId}`,
+          `Option: ${label} PVC Card`,
+          `Price: ₹${price}`,
+          `Name: ${name}`,
+          `Mobile: ${phone}`,
+          `Address: ${address}`,
+          `Pincode: ${pincode}`
+        ];
+        document.getElementById('modalOrderId').textContent = orderId;
+        document.getElementById('modalOrderSummary').textContent = `${label} PVC Card • ₹${price}`;
+        document.getElementById('whatsappBtn').href =
+          `https://wa.me/${PRINTHUB_WHATSAPP_NUMBER}?text=${encodeURIComponent(msgLines.join('\n'))}`;
+        document.getElementById('successModal').classList.add('active');
+        btn.textContent = 'Submitted ✓';
+      }, 400);
+    } catch (err) {
+      document.getElementById('progressModal').classList.remove('active');
+      alert('Upload failed. Please check your internet connection and try again.');
+      btn.disabled = false; backBtn.disabled = false;
+      btn.textContent = 'Confirm & Submit';
+    }
+  }
+</script>
+</body>
+</html>
