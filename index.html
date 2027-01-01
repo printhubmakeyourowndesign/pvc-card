@@ -599,11 +599,26 @@
     btn.disabled = true; backBtn.disabled = true;
 
     try {
-      showProgress('Preparing PVC Cards...', `Processing ${cards.length} card(s)...`, 35);
+            showProgress('Preparing PVC Cards...', `Processing ${cards.length} card(s)...`, 35);
       const sheets = [];
-      for (const c of cards) {
-        sheets.push(await bakeFiltered(c.front));
-        if (c.mode === 'two') sheets.push(await bakeFiltered(c.back));
+      for (let i = 0; i < cards.length; i++) {
+        const c = cards[i];
+        const cardNum = i + 1;
+        const modeLabel = c.mode === 'one' ? 'OneSide' : 'TwoSide';
+
+        // Add front side with explicit name
+        sheets.push({
+          data: await bakeFiltered(c.front),
+          name: `Card${cardNum}_${modeLabel}_Front`
+        });
+
+        // Add back side if two-sided
+        if (c.mode === 'two') {
+          sheets.push({
+            data: await bakeFiltered(c.back),
+            name: `Card${cardNum}_${modeLabel}_Back`
+          });
+        }
       }
 
       const orderId = 'PVC' + Date.now().toString().slice(-6);
