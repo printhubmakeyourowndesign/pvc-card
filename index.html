@@ -621,7 +621,7 @@
         }
       }
 
-      const orderId = 'PVC' + Date.now().toString().slice(-6);
+            const orderId = 'PVC' + Date.now().toString().slice(-6);
       const descList = cards.map((c, i) => `C${i + 1}:${c.mode === 'one' ? '1S' : '2S'}`).join(', ');
       const fullAddress = `PVC Cards (${cards.length} | ${descList} | ₹${subtotal} + ₹${delivery} Del = ₹${total}) | ${address} - Pincode: ${pincode}`;
       showProgress('Uploading Order...', `Sending ${sheets.length} card image(s) to Print Hub...`, 85);
